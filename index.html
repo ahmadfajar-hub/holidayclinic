@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Clinic - RSI Sultan Hadlirin Jepara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .bg-rsi-green { background-color: #00843D; }
+        .text-rsi-green { color: #00843D; }
+        .border-rsi-green { border-color: #00843D; }
+        .hover-rsi-green:hover { background-color: #006b31; }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Animasi Tombol WA Melayang */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+        .whatsapp-float span {
+            font-size: 14px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        /* Animasi Testimoni Berjalan (Marquee) */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-350px * 5)); }
+        }
+        .testimonial-track {
+            display: flex;
+            width: calc(350px * 10);
+            animation: scroll 40s linear infinite;
+        }
+        .testimonial-track:hover {
+            animation-play-state: paused;
+        }
+        .testimonial-item {
+            width: 350px;
+            flex-shrink: 0;
+            padding: 0 15px;
+        }
+
+        /* Hero Image Styles - Proporsional & Elegan */
+        .hero-image-wrapper {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+        }
+        @media (max-width: 1024px) {
+            .hero-image-overlay {
+                background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6281326326614?text=Assalamu%27alaikum%20RSI%20Sultan%20Hadlirin%2C%20saya%20ingin%20menanyakan%20informasi%20mengenai%20layanan%20Holiday%20Clinic." 
+       class="whatsapp-float" 
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="hidden md:inline">Tanya CS Sekarang</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img src="https://lh3.googleusercontent.com/d/1LA8wFL4bh1tGUfTc-SN8jOenCvQAY6nU" 
+                             alt="Logo RSI Sultan Hadlirin" 
+                             class="logo-img mr-3"
+                             onerror="this.src='https://placehold.co/150x50?text=RSI+Sultan+Hadlirin'">
+                        <div class="leading-tight hidden sm:block border-l-2 border-gray-100 pl-3">
+                            <span class="text-xl font-bold text-rsi-green block uppercase text-sm md:text-xl">RSI Sultan Hadlirin</span>
+                            <span class="text-xs text-gray-400 tracking-widest uppercase">Kabupaten Jepara</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-gray-600 hover:text-rsi-green font-medium transition">Beranda</a>
+                    <a href="#layanan" class="text-gray-600 hover:text-rsi-green font-medium transition">Layanan</a>
+                    <a href="#testimoni" class="text-gray-600 hover:text-rsi-green font-medium transition">Testimoni</a>
+                    <a href="#keunggulan" class="text-gray-600 hover:text-rsi-green font-medium transition">Keunggulan</a>
+                    <a href="https://wa.me/6281326326614?text=Assalamu%27alaikum%20RSI%20Sultan%20Hadlirin%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20rumah%20sakit." 
+                       target="_blank"
+                       class="text-rsi-green font-bold flex items-center hover:text-green-700 transition">
+                        <i class="fab fa-whatsapp mr-2"></i> Hubungi Kami
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-rsi-green p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative bg-white overflow-hidden border-b border-gray-100 lg:h-[650px] flex flex-col lg:flex-row">
+        <!-- Left Side Content -->
+        <div class="relative z-10 bg-white lg:w-1/2 flex items-center px-4 sm:px-6 lg:px-16 py-16 lg:py-0">
+            <div class="max-w-xl">
+                <h2 class="text-sm font-semibold text-rsi-green tracking-widest uppercase mb-4 flex items-center">
+                    <span class="w-8 h-[2px] bg-rsi-green mr-3"></span> Program Khusus Tanggal Merah
+                </h2>
+                <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-6 leading-[1.1]">
+                    <span class="block">Holiday Clinic</span>
+                    <span class="block text-rsi-green">Kesehatan Anda Tak Pernah Libur</span>
+                </h1>
+                <p class="text-base text-gray-500 sm:text-lg md:text-xl mb-10 leading-relaxed">
+                    RSI Sultan Hadlirin Jepara tetap hadir di tanggal merah untuk memberikan pelayanan medis prima bagi seluruh lapisan masyarakat.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/6281326326614?text=Assalamu%27alaikum%20RSI%20Sultan%20Hadlirin%2C%20saya%20ingin%20mendaftarkan%20diri%20ke%20Holiday%20Clinic." 
+                       target="_blank"
+                       class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-2xl text-white bg-rsi-green hover-rsi-green transition-all shadow-lg hover:shadow-green-200">
+                        <i class="fab fa-whatsapp mr-3 text-xl"></i> Hubungi WA Sekarang
+                    </a>
+                    <a href="#keunggulan" class="inline-flex items-center justify-center px-8 py-4 border-2 border-gray-100 text-base font-bold rounded-2xl text-gray-700 bg-white hover:bg-gray-50 transition-all">
+                        Kenapa Memilih Kami?
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side Image Content -->
+        <div class="lg:w-1/2 bg-gray-100 relative h-[350px] lg:h-full">
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1350" alt="Interior Rumah Sakit Modern">
+                <div class="hero-image-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Grid -->
+    <section id="layanan" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-4 uppercase tracking-tight">Layanan Utama</h2>
+            <div class="w-16 h-1 bg-rsi-green mx-auto rounded-full mb-6"></div>
+            <p class="text-gray-500 mb-16 max-w-2xl mx-auto leading-relaxed">Fasilitas kesehatan unggulan kami tetap beroperasi penuh untuk kenyamanan Anda saat tanggal merah.</p>
+            
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-rsi-green/20 transition-all duration-300">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-3xl">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">IGD 24 Jam</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Siap siaga melayani kegawatdaruratan medis setiap hari tanpa libur.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-rsi-green/20 transition-all duration-300">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-3xl">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Poli Spesialis</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Layanan Rawat Jalan (POLIKLINIK) oleh dokter spesialis pilihan.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-rsi-green/20 transition-all duration-300">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-3xl">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Lab & Farmasi</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Pemeriksaan Laboratorium dan obat tetap aktif selama 24 jam.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-rsi-green/20 transition-all duration-300">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-3xl">
+                        <i class="fas fa-truck-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Home Care</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Layanan jemputan pasien dan perawatan di rumah sesuai kebutuhan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Testimonials Section -->
+    <section id="testimoni" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+            <h2 class="text-3xl font-extrabold text-gray-900 uppercase tracking-widest mb-4">Suara Pasien</h2>
+            <div class="w-24 h-1 bg-rsi-green mx-auto rounded-full mb-6"></div>
+            <p class="text-gray-500 text-lg leading-relaxed">Kepercayaan Anda adalah amanah berharga bagi seluruh tim kami.</p>
+        </div>
+
+        <div class="relative">
+            <div class="testimonial-track">
+                <!-- Testimonial Items -->
+                <div class="testimonial-item">
+                    <div class="bg-gray-50 p-10 rounded-[32px] border border-gray-100 h-full shadow-sm text-center">
+                        <div class="flex text-yellow-400 mb-6 text-sm justify-center">
+                            <i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-8 leading-relaxed">"Pelayanan cepat, perawat sangat perhatian. Anak saya demam pas liburan, langsung ditangani di Holiday Clinic."</p>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-rsi-green/10 rounded-full flex items-center justify-center text-rsi-green font-bold mb-3">SA</div>
+                            <h4 class="font-bold text-gray-900">Siti Aminah</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="bg-gray-50 p-10 rounded-[32px] border border-gray-100 h-full shadow-sm text-center">
+                        <div class="flex text-yellow-400 mb-6 text-sm justify-center">
+                            <i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-8 leading-relaxed">"Fasilitas bersih dan suasananya Islami sekali. Nyaman buat kontrol rutin penyakit dalam."</p>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-rsi-green/10 rounded-full flex items-center justify-center text-rsi-green font-bold mb-3">AS</div>
+                            <h4 class="font-bold text-gray-900">Andi Saputra</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="bg-gray-50 p-10 rounded-[32px] border border-gray-100 h-full shadow-sm text-center">
+                        <div class="flex text-yellow-400 mb-6 text-sm justify-center">
+                            <i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-8 leading-relaxed">"Daftar lewat WA sangat membantu, nggak perlu antre lama. Pelayanan Lab-nya juga akurat dan cepat."</p>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-rsi-green/10 rounded-full flex items-center justify-center text-rsi-green font-bold mb-3">HJ</div>
+                            <h4 class="font-bold text-gray-900">Hj. Hamidah</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="bg-gray-50 p-10 rounded-[32px] border border-gray-100 h-full shadow-sm text-center">
+                        <div class="flex text-yellow-400 mb-6 text-sm justify-center">
+                            <i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-8 leading-relaxed">"Dokter spesialisnya sangat komunikatif dan sabar menjelaskan keluhan saya. Luar biasa!"</p>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-rsi-green/10 rounded-full flex items-center justify-center text-rsi-green font-bold mb-3">RH</div>
+                            <h4 class="font-bold text-gray-900">Rahmat Hidayat</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="bg-gray-50 p-10 rounded-[32px] border border-gray-100 h-full shadow-sm text-center">
+                        <div class="flex text-yellow-400 mb-6 text-sm justify-center">
+                            <i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm italic mb-8 leading-relaxed">"IGD 24 jam siaga banget. Responnya luar biasa saat keadaan darurat malam hari."</p>
+                        <div class="flex flex-col items-center">
+                            <div class="w-12 h-12 bg-rsi-green/10 rounded-full flex items-center justify-center text-rsi-green font-bold mb-3">LS</div>
+                            <h4 class="font-bold text-gray-900">Laila Sari</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Duplicate Clones for Infinite Scroll -->
+                <div class="testimonial-item"><div class="bg-gray-50 p-10 rounded-[32px] border border-gray-100 h-full shadow-sm text-center"><div class="flex text-yellow-400 mb-6 text-sm justify-center"><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i><i class="fas fa-star mx-0.5"></i></div><p class="text-gray-600 text-sm italic mb-8 leading-relaxed">"Pelayanan cepat, perawat sangat perhatian. Anak saya demam pas liburan."</p><div class="flex flex-col items-center"><div class="w-12 h-12 bg-rsi-green/10 rounded-full flex items-center justify-center text-rsi-green font-bold mb-3">SA</div><h4 class="font-bold text-gray-900">Siti Aminah</h4></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="keunggulan" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 uppercase tracking-widest mb-4">Kenapa Memilih Kami?</h2>
+                <div class="w-24 h-1 bg-rsi-green mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto text-center leading-relaxed">Kami berdedikasi untuk memberikan standar pelayanan kesehatan tertinggi dengan sentuhan nilai-nilai Islami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="feature-card bg-white p-10 rounded-[40px] border border-gray-100 shadow-sm transition-all duration-300 border-t-8 border-t-rsi-green">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-2xl shadow-inner">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <h4 class="font-bold text-xl text-gray-900 mb-4 uppercase tracking-tight">Nuansa Islami</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Pelayanan kesehatan yang menjunjung tinggi adab dan etika Islami.</p>
+                </div>
+                <div class="feature-card bg-white p-10 rounded-[40px] border border-gray-100 shadow-sm transition-all duration-300 border-t-8 border-t-rsi-green">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-2xl shadow-inner">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4 class="font-bold text-xl text-gray-900 mb-4 uppercase tracking-tight">Akreditasi Paripurna</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Meraih predikat kelulusan Paripurna dari LAM-KPRS.</p>
+                </div>
+                <div class="feature-card bg-white p-10 rounded-[40px] border border-gray-100 shadow-sm transition-all duration-300 border-t-8 border-t-rsi-green">
+                    <div class="w-16 h-16 bg-green-50 text-rsi-green rounded-2xl flex items-center justify-center mx-auto mb-8 text-2xl shadow-inner">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h4 class="font-bold text-xl text-gray-900 mb-4 uppercase tracking-tight">Teknologi Modern</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed">Dilengkapi dengan peralatan medis mutakhir dan sistem digital.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="bg-rsi-green py-24 px-4 relative overflow-hidden text-center">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full -ml-32 -mb-32"></div>
+
+        <div class="max-w-4xl mx-auto text-white relative z-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-10 italic leading-tight">"Cepat Sembuh,<br>Sehat Selalu"</h2>
+            <p class="text-xl mb-12 opacity-90 max-w-2xl mx-auto leading-relaxed">Tim kami siap membantu Anda 24 jam sehari, 7 hari seminggu. Hubungi kami melalui WhatsApp untuk respon cepat.</p>
+            <div class="flex justify-center items-center">
+                <a href="https://wa.me/6281326326614?text=Assalamu%27alaikum%20RSI%20Sultan%20Hadlirin%2C%20saya%20butuh%20bantuan%20medis%20segera%20atau%20pendaftaran%20Holiday%20Clinic." 
+                   target="_blank"
+                   class="w-full sm:w-auto bg-green-500 text-white px-12 py-6 rounded-[24px] font-bold flex items-center justify-center hover:bg-green-600 transition-all border-2 border-white/20 shadow-2xl hover:scale-105 active:scale-95 duration-300">
+                    <i class="fab fa-whatsapp mr-3 text-3xl"></i> Chat WhatsApp CS (081326326614)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-24 px-4 text-center md:text-left">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-20">
+            <div class="md:col-span-2">
+                <div class="flex items-center justify-center md:justify-start mb-8">
+                    <div class="bg-white p-2.5 rounded-2xl inline-block mr-4 shadow-lg">
+                        <img src="https://lh3.googleusercontent.com/d/1LA8wFL4bh1tGUfTc-SN8jOenCvQAY6nU" 
+                             alt="Logo RSI Sultan Hadlirin" 
+                             class="h-14 w-auto object-contain">
+                    </div>
+                    <span class="text-2xl font-bold text-white uppercase tracking-wider">RSI Sultan Hadlirin</span>
+                </div>
+                <p class="text-sm leading-relaxed mb-10 max-w-md mx-auto md:mx-0">
+                    Rumah Sakit Islam pilihan utama masyarakat Jepara yang mengedepankan nilai Islami, profesionalisme, dan keselamatan pasien di setiap pelayanan kesehatan.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-8 uppercase text-sm tracking-widest">Alamat & Kontak</h3>
+                <p class="text-sm leading-loose mb-6 italic opacity-80">
+                    Jl. Jepara - Bangsri KM. 03,<br>
+                    Kuwasen, Jepara, Jawa Tengah
+                </p>
+                <a href="https://wa.me/6281326326614" target="_blank" class="inline-flex items-center text-sm font-semibold hover:text-white transition group">
+                    <span class="w-10 h-10 bg-rsi-green/10 text-rsi-green rounded-full flex items-center justify-center mr-3 group-hover:bg-rsi-green group-hover:text-white transition-all">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
+                    WA: 081326326614
+                </a>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-8 uppercase text-sm tracking-widest">Menu Cepat</h3>
+                <ul class="text-sm space-y-5">
+                    <li><a href="#beranda" class="hover:text-white transition-all hover:pl-2 border-l border-transparent hover:border-rsi-green pl-0 transition-all">Beranda</a></li>
+                    <li><a href="#layanan" class="hover:text-white transition-all hover:pl-2 border-l border-transparent hover:border-rsi-green pl-0 transition-all">Layanan Utama</a></li>
+                    <li><a href="#testimoni" class="hover:text-white transition-all hover:pl-2 border-l border-transparent hover:border-rsi-green pl-0 transition-all">Suara Pasien</a></li>
+                    <li><a href="#keunggulan" class="hover:text-white transition-all hover:pl-2 border-l border-transparent hover:border-rsi-green pl-0 transition-all">Keunggulan Kami</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-gray-800 mt-24 pt-12 text-center text-xs uppercase tracking-[0.2em] opacity-50">
+            <p>&copy; 2026 RSI Sultan Hadlirin Jepara. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetID = this.getAttribute('href');
+                if (targetID.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetID);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
